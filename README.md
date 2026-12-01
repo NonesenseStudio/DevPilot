@@ -1,4 +1,3 @@
-```markdown
 # DevPilot
 
 ## 项目相关命令
@@ -12,4 +11,3 @@
 | `npm run lint` | 检查代码规范。 |
 
 可用命令以项目配置文件（如 `package.json`）中的脚本为准。
-```
