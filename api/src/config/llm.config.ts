@@ -4,11 +4,10 @@ const llmEnvSchema = z.object({
   LLM_API_KEY: z.string().min(1, "LLM_API_KEY 不能为空"),
   LLM_BASE_URL: z.string().url("LLM_BASE_URL 必须是有效的 URL"),
   LLM_MODEL: z.string().min(1, "LLM_MODEL 不能为空"),
-  LLM_TIMEOUT_MS: z
+  LLM_TIMEOUT_MS: z.coerce
     .number()
     .int()
     .positive("LLM_TIMEOUT_MS 必须是正整数")
-    .optional()
     .default(60000),
 });
 
