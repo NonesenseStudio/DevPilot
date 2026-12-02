@@ -56,7 +56,7 @@ export function addMessage(
     conversationId,
     role,
     content,
-    createdAt: new Date().toISOString(),
+    createdAt: now,
   };
   conversation.messages.push(message);
   conversation.updatedAt = now;
