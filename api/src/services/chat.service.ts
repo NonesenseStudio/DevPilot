@@ -4,6 +4,7 @@ import {
   getConversationById,
   addMessage,
 } from "./conversation.service.js";
+import type { Conversation } from "../types/conversation.js";
 import { AppError } from "../utils/app-error.js";
 
 export interface ChatResult {
@@ -29,7 +30,7 @@ export function sendChatMessage(
   conversationId: string | undefined,
 ): ChatResult {
   // 如果没有提供 conversationId，则创建一个新的会话
-  let conversation;
+  let conversation: Conversation;
   if (conversationId) {
     conversation = getConversationById(conversationId);
   } else {
