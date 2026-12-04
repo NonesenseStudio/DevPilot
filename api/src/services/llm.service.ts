@@ -32,13 +32,16 @@ export async function generateChatCompletion(
     } = {
       model: llmConfig.model,
       messages,
-      max_tokens: 1024,
+      max_tokens: 2048,
       thinking: { type: "disabled" },
-      reasoning_effort: "high",
       stream: false,
     };
     const completion = await client.chat.completions.create(request);
-    const content = completion.choices[0]?.message.content;
+    const choice = completion.choices[0];
+
+    console.log("[LLM Service] Finish Reason:", choice?.finish_reason);
+
+    const content = choice?.message.content;
     if (typeof content !== "string" || !content.trim()) {
       throw new AppError(502, "LLM_EMPTY_RESPONSE", "大模型未返回有效内容");
     }
