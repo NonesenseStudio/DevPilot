@@ -7,18 +7,7 @@ import {
 import type { Conversation } from "../types/conversation.js";
 import { AppError } from "../utils/app-error.js";
 import { generateChatCompletion, type LLMMessage } from "./llm.service.js";
-
-// 定义系统提示词
-const SYSTEM_PROMPT = `
-你是 DevPilot，一名专业的 AI 编程助手。
-
-请遵循以下规则：
-1. 默认使用中文回答。
-2. 技术问题优先解释原理，再提供代码示例。
-3. 代码示例优先使用 TypeScript。
-4. 回答应当准确、清晰、结构化。
-5. 对不确定的信息明确说明，不要编造。
-`;
+import { DEVPILOT_SYSTEM_PROMPT } from "../prompts/devpilot.system.js";
 
 export interface ChatResult {
   conversationId: string;
@@ -54,7 +43,7 @@ export async function sendChatMessage(
   const messages: LLMMessage[] = [
     {
       role: "system",
-      content: SYSTEM_PROMPT,
+      content: DEVPILOT_SYSTEM_PROMPT,
     },
     ...conversation.messages.map((item) => ({
       role: item.role,

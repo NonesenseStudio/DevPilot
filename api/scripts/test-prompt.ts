@@ -1,5 +1,7 @@
-import { generateChatCompletion } from "../src/services/llm.service";
-import type { LLMMessage } from "../src/services/llm.service";
+import {
+  generateChatCompletion,
+  type LLMMessage,
+} from "../src/services/llm.service.js";
 
 // 测试问题
 const question = `
