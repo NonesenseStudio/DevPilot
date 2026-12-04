@@ -27,12 +27,17 @@ export async function generateChatCompletion(
   messages: LLMMessage[],
 ): Promise<string> {
   try {
-    const completion = await client.chat.completions.create({
+    const request: OpenAI.ChatCompletionCreateParamsNonStreaming & {
+      thinking: { type: "disabled" };
+    } = {
       model: llmConfig.model,
       messages,
       max_tokens: 1024,
-    });
-
+      thinking: { type: "disabled" },
+      reasoning_effort: "high",
+      stream: false,
+    };
+    const completion = await client.chat.completions.create(request);
     const content = completion.choices[0]?.message.content;
     if (typeof content !== "string" || !content.trim()) {
       throw new AppError(502, "LLM_EMPTY_RESPONSE", "大模型未返回有效内容");

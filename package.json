@@ -2,9 +2,9 @@
   "name": "devpilot",
   "private": true,
   "scripts": {
-    "dev": "pnpm --filter api dev",
-    "build": "pnpm --filter api build",
-    "start": "pnpm --filter api start",
-    "typecheck": "pnpm --filter api typecheck"
+    "dev:api": "pnpm --filter api dev",
+    "build:api": "pnpm --filter api build",
+    "start:api": "pnpm --filter api start",
+    "typecheck:api": "pnpm --filter api typecheck"
   }
 }
